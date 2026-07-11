@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Localización de Personas - Terremoto de Venezuela</title>
+    <link rel="stylesheet" href="indexPrincipal.css">
+</head>
+<body>
+
+    <div class="container" id="container">
+        
+        <div class="form-container search-container">
+            <form id="formulario-busqueda">
+                <h2>Búsqueda de Familiares</h2>
+                <p class="instruccion">Escriba el nombre o la cédula para consultar la base de datos.</p>
+                <div class="buscador-bloque">
+                    <input type="text" id="campo-busqueda" placeholder="Buscar por nombre o cédula..." required>
+                    <button type="submit" class="btn-accion-form">Buscar</button>
+                </div>
+
+                <h3>Registros Coincidentes</h3>
+                <div class="tabla-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <!-- CORRECCIÓN: Encabezados alineados con las columnas reales -->
+                                <th>Cédula</th>
+                                <th>Nombre Completo</th>
+                                <th>Ubicación Actual</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-cuerpos"></tbody>
+                    </table>
+                </div>
+            </form>
+        
+
+        <div class="form-container register-container">
+            <!-- CORRECCIÓN: Añadido id="formulario-registro" para el control JS -->
+             <!--   direccion ficticia-->
+            </div><form id="formulario-registro" action="http://IP_DE_TU_PC/claudio/programar/misOcurrencias/guardar.php" method="POST"></form>
+                <h2>Registrar Ubicación</h2>
+
+                <div class="grupo-input">
+                    <label>Cedula:</label>
+                    <input type="text" name="cedula" placeholder="Ej: **.***.***" required>
+                </div>
+                
+                <div class="grupo-input">
+                    <label>Nombres y apellidos:</label>
+                    <input type="text" name="nombre" placeholder="Escriba el nombre completo..." required>
+                </div>
+
+                <div class="grupo-input">
+                    <label>Sector / Parcela / Pasillo:</label>
+                    <input type="text" name="sector" placeholder="Ej: Sector B, Pasillo 4..." required>
+                </div>
+
+                <div class="grupo-input">
+                    <label>Número de Fosa / Ubicación Exacta:</label>
+                    <input type="text" name="fosa" placeholder="Ej: Fosa 112..." required>
+                </div>
+
+                <button type="submit" class="btn-guardar">Guardar Registro</button>
+            </form>
+        </div>
+
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>Plataforma de Apoyo Civil</h1>
+                    <span class="tag-emergencia">Terremoto de Venezuela</span>
+                    <p>¿Quieres consultar la base de datos o buscar a un familiar ya registrado?</p>
+                    <button class="btn-toggle" id="toSearch">Ir a Búsqueda</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>Plataforma de Apoyo Civil</h1>
+                    <span class="tag-emergencia">Terremoto de Venezuela</span>
+                    <p>¿Necesitas ingresar la ubicación de un nuevo registro en el sistema?</p>
+                    <button class="btn-toggle" id="toRegister">Ir a Registro</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+/* ==========================================
+   RESET Y VARIABLES GLOBALES (AURORA UI)
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+    --bg-aurora: #0a0f1d;
+    --card-bg: rgba(255, 255, 255, 0.04);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent-glow: #0ea5e9;
+    --btn-primary: #2563eb;
+    --btn-hover: #1d4ed8;
+    --btn-success: #10b981;
+    --btn-success-hover: #059669;
+}
+
+body {
+    background-color: var(--bg-aurora);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Orbes de luz de la Aurora de fondo */
+body::before, body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(100px);
+    opacity: 0.45;
+    animation: aurora-float 12s infinite alternate ease-in-out;
+}
+
+body::before {
+    background: radial-gradient(circle, #0ea5e9 0%, #0369a1 100%);
+    top: -10%;
+    left: -10%;
+}
+
+body::after {
+    background: radial-gradient(circle, #d946ef 0%, #6d28d9 100%);
+    bottom: -10%;
+    right: -10%;
+    animation-delay: -6s;
+}
+
+@keyframes aurora-float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 40px) scale(1.2); }
+}
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL (GLASSMORPHISM)
+   ========================================== */
+.container {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    width: 95vw;
+    max-width: 1100px;
+    min-height: 650px;
+}
+
+/* Formularios base */
+.container h2 {
+    color: var(--text-main);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+}
+
+.container p.instruccion {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transition: all 0.6s cubic-bezier(0.68, -0.65, 0.265, 1.55);
+}
+
+.search-container {
+    left: 0;
+    width: 50%;
+    z-index: 2;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.register-container {
+    left: 0;
+    width: 50%;
+    opacity: 0;
+    z-index: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ELEMENTOS DE FORMULARIO */
+.grupo-input {
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.grupo-input label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent-glow);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 15px rgba(14, 165, 233, 0.2);
+}
+
+.buscador-bloque {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* BOTONES */
+.btn-accion-form, .btn-guardar {
+    background-color: var(--btn-primary);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btn-guardar {
+    width: 100%;
+    background-color: var(--btn-success);
+    padding: 14px;
+    font-size: 15px;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.btn-accion-form:hover {
+    background-color: var(--btn-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+}
+
+.btn-guardar:hover {
+    background-color: var(--btn-success-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+}
+
+/* TABLA DE RESULTADOS */
+.tabla-wrapper {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--card-border);
+}
+
+th {
+    background-color: rgba(255, 255, 255, 0.02);
+    color: var(--text-main);
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+}
+
+td {
+    color: var(--text-muted);
+}
+
+tr:hover td {
+    color: var(--text-main);
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Custom Scrollbar para la tabla */
+.tabla-wrapper::-webkit-scrollbar {
+    width: 6px;
+}
+.tabla-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+.tabla-wrapper::-webkit-scrollbar-thumb {
+    background: var(--card-border);
+    border-radius: 10px;
+}
+
+/* ==========================================
+   ESTRUCTURA DEL SLIDER (TOGGLE PANEL)
+   ========================================== */
+.toggle-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: all 0.6s ease-in-out;
+    z-index: 100;
+    border-left: 1px solid var(--card-border);
+}
+
+.toggle {
+    background: radial-gradient(circle at 70% 30%, #1e1b4b 0%, #0f172a 100%);
+    color: var(--text-main);
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+/* Añadir un sutil brillo interno al panel activo */
+.toggle::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at center, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.toggle-panel {
+    position: absolute;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    text-align: center;
+    height: 100%;
+    width: 50%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+.toggle-left { transform: translateX(-200%); }
+.toggle-right { right: 0; transform: translateX(0); }
+
+.toggle-panel h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    letter-spacing: -0.03em;
+    background: linear-gradient(to right, #ffffff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tag-emergencia {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #ef4444;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.15);
+}
+
+.toggle-panel p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    max-width: 380px;
+}
+
+.btn-toggle {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 32px;
+    border-radius: 25px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+}
+
+.btn-toggle:hover {
+    background-color: var(--text-main);
+    color: #0f172a;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================
+   ESTADOS DE ANIMACIÓN JS
+   ========================================== */
+.container.active .search-container {
+    transform: translateX(100%);
+    opacity: 0;
+    z-index: 1;
+}
+
+.container.active .register-container {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+}
+
+.container.active .toggle-container { transform: translateX(-100%); }
+.container.active .toggle { transform: translateX(50%); }
+.container.active .toggle-left { transform: translateX(0); }
+.container.active .toggle-right { transform: translateX(200%); }
+
+
+/* ==========================================
+   RESPONSIVO COMPLETO MÓVIL
+   ========================================== */
+@media (max-width: 768px) {
+    body { 
+        padding: 30px 16px; 
+        display: block; 
+        height: auto;
+        min-height: 100vh;
+    }
+
+    /* Modificamos los orbes para pantallas más pequeñas */
+    body::before, body::after {
+        width: 250px;
+        height: 250px;
+    }
+
+    .container { 
+        width: 100%;
+        max-width: 480px; 
+        min-height: auto; 
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        background-color: transparent; 
+        border: none;
+        box-shadow: none; 
+        overflow: visible; 
+    }
+
+    /* Convertimos las secciones en tarjetas Glassmorphism independientes */
+    .form-container { 
+        position: relative !important; 
+        width: 100% !important; 
+        height: auto !important; 
+        top: auto !important;
+        left: auto !important;
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        padding: 32px 24px !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); 
+        transition: none !important; 
+    }
+
+    .search-container, 
+    .register-container { 
+        display: flex !important;
+        opacity: 1 !important; 
+        z-index: 1 !important;
+        padding: 0 !important; 
+    }
+
+    .toggle-container { 
+        display: none !important; 
+    } 
+
+    .container.active .search-container, 
+    .container.active .register-container { 
+        transform: none !important; 
+        opacity: 1 !important;
+    }
+
+    .tabla-wrapper {
+        max-height: 200px;
+    }
+}
