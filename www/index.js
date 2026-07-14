@@ -1,18 +1,23 @@
 // =========================================================================
+// 0. CONFIGURACIÓN DINÁMICA DEL SERVIDOR (APUNTA AL BACKEND DE NODE.JS)
+// =========================================================================
+// Si estás probando en la misma computadora usas 'localhost'. 
+// Si vas a probar desde el teléfono móvil, cambia 'localhost' por tu IP (ej: '192.168.101.110')
+const API_URL = "http://localhost:3000"; 
+
+// =========================================================================
 // 1. CONTROL DE LA ANIMACIÓN DEL SLIDER (DESPLAZAMIENTO DEL PANEL)
 // =========================================================================
 const container = document.getElementById('container');
 const toRegisterBtn = document.getElementById('toRegister');
 const toSearchBtn = document.getElementById('toSearch');
 
-// Deslizar hacia la pantalla de Registro (Añade clase active)
 if (toRegisterBtn) {
     toRegisterBtn.addEventListener('click', () => {
         container.classList.add('active');
     });
 }
 
-// Deslizar de vuelta a la pantalla de Búsqueda (Remueve clase active)
 if (toSearchBtn) {
     toSearchBtn.addEventListener('click', () => {
         container.classList.remove('active');
@@ -26,19 +31,18 @@ const formularioBusqueda = document.getElementById('formulario-busqueda');
 
 if (formularioBusqueda) {
     formularioBusqueda.addEventListener('submit', function(e) {
-        e.preventDefault(); // Evita que la página se recargue e interrumpa la animación
+        e.preventDefault(); 
         
         let consulta = document.getElementById('campo-busqueda').value;
         let tablaCuerpo = document.getElementById('lista-cuerpos');
         
-        // Mensaje temporal de espera en la tabla con estilo Aurora UI
         tablaCuerpo.innerHTML = '<tr><td colspan="3" style="text-align: center; color: #94a3b8; padding: 20px;">Buscando en el sistema...</td></tr>';
         
-        // Petición AJAX por Fetch dirigida a la IP de tu XAMPP
-        fetch(`http://192.168.101.110/claudio/programar/misOcurrencias/buscar.php?consulta=${encodeURIComponent(consulta)}`)
+        // CORREGIDO: Llama a la ruta limpia de Node.js /buscar
+        fetch(`${API_URL}/buscar?consulta=${encodeURIComponent(consulta)}`)
             .then(response => response.json())
             .then(datos => {
-                tablaCuerpo.innerHTML = ''; // Limpiamos el mensaje de espera
+                tablaCuerpo.innerHTML = ''; 
                 
                 if (datos.error) {
                     tablaCuerpo.innerHTML = `<tr><td colspan="3" style="text-align: center; color: #ef4444; padding: 20px;">${datos.error}</td></tr>`;
@@ -50,7 +54,6 @@ if (formularioBusqueda) {
                     return;
                 }
                 
-                // CORRECCIÓN: Recorremos inyectando las 3 columnas reales y limpias de la Base de Datos
                 datos.forEach(persona => {
                     let fila = `<tr>
                         <td style="color: #f1f5f9; font-weight: 600;">${persona.cedula}</td>
@@ -68,49 +71,79 @@ if (formularioBusqueda) {
 }
 
 // =========================================================================
-// 3. LÓGICA DE REGISTRO ASÍNCRONO (CAPTURA INTELIGENTE DE CAMPOS)
+// 3. LÓGICA DE REGISTRO MODERNA (CONEXIÓN CON EXPRESS)
 // =========================================================================
 const formularioRegistro = document.getElementById('formulario-registro');
 
 if (formularioRegistro) {
     formularioRegistro.addEventListener('submit', function(e) {
-        e.preventDefault(); // Evita que la pantalla se quede en blanco o recargue
+        e.preventDefault(); 
 
-        const formData = new FormData(this);
+        // Capturamos los valores usando los nuevos IDs que agregamos en el HTML
+        const cedula = document.getElementById('reg-cedula').value;
+        const nombre = document.getElementById('reg-nombre').value;
+        const sector = document.getElementById('reg-sector').value;
+        const fosa   = document.getElementById('reg-fosa').value;
 
-        // Convertimos a JSON estructurado para que viaje impecable desde la App/Capacitor
-        const datosJSON = {
-            cedula: formData.get('cedula'),
-            nombre: formData.get('nombre'),
-            sector: formData.get('sector'),
-            fosa: formData.get('fosa')
-        };
-
-        // Petición AJAX dirigida a tu archivo de guardado
-        fetch('http://192.168.101.110/claudio/programar/misOcurrencias/guardar.php', {
+        // CORREGIDO: Enviamos un JSON limpio a la ruta /guardar de Node.js
+        fetch(`${API_URL}/guardar`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify(datosJSON)
+            body: JSON.stringify({ cedula, nombre, sector, fosa })
         })
-        .then(response => response.text()) // Leemos la respuesta del PHP
-        .then(html => {
-            // Esto inyecta y ejecuta los scripts de alerta (alert) que manda tu PHP
-            const contenedorScript = document.createElement('div');
-            contenedorScript.innerHTML = html;
-            document.body.appendChild(contenedorScript);
-            
-            // Limpiar el formulario tras el éxito
-            if(html.includes('Éxito total') || html.includes('guardado exitosamente')) {
-                formularioRegistro.reset();
-                // Regresar automáticamente a la pantalla de búsqueda quitando la animación
-                if(container) container.classList.remove('active');
+        .then(response => response.text()) 
+        .then(respuesta => {
+            console.log("Respuesta del servidor Node:", respuesta);
+
+            if (respuesta.trim() === 'exito') {
+                Swal.fire({
+                    title: '¡Éxito total!',
+                    text: 'Registro guardado correctamente.',
+                    icon: 'success',
+                    background: '#1e293b',
+                    color: '#f1f5f9',
+                    confirmButtonColor: '#10b981',
+                    confirmButtonText: 'Excelente'
+                });
+                
+                formularioRegistro.reset(); 
+                if (container) container.classList.remove('active');
+
+            } else if (respuesta.trim() === 'duplicado') {
+                Swal.fire({
+                    title: '¡Atención!',
+                    text: 'Error: La cédula ya está registrada en el sistema.',
+                    icon: 'warning',
+                    background: '#1e293b',
+                    color: '#f1f5f9',
+                    confirmButtonColor: '#f59e0b',
+                    confirmButtonText: 'Entendido'
+                });
+
+            } else {
+                Swal.fire({
+                    title: 'Validación del Servidor',
+                    text: respuesta,
+                    icon: 'error',
+                    background: '#1e293b',
+                    color: '#f1f5f9',
+                    confirmButtonColor: '#ef4444'
+                });
             }
         })
         .catch(error => {
             console.error('Error al guardar el registro:', error);
-            alert('Error de red: No se pudo conectar con el servidor.');
+            Swal.fire({
+                title: '¡Error de conexión!',
+                text: 'No se pudo establecer comunicación con el servidor de Node.js.',
+                icon: 'error',
+                background: '#1e293b',
+                color: '#f1f5f9',
+                confirmButtonColor: '#ef4444',
+                confirmButtonText: 'Entendido'
+            });
         });
     });
 }

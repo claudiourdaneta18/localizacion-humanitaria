@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Localización de Personas - Terremoto de Venezuela</title>
+    <!-- SweetAlert2 para las ventanas emergentes interactivas -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="indexPrincipal.css">
 </head>
 <body>
 
     <div class="container" id="container">
         
+        <!-- SECCIÓN DE BÚSQUEDA -->
         <div class="form-container search-container">
             <form id="formulario-busqueda">
                 <h2>Búsqueda de Familiares</h2>
@@ -24,7 +27,6 @@
                     <table>
                         <thead>
                             <tr>
-                                <!-- CORRECCIÓN: Encabezados alineados con las columnas reales -->
                                 <th>Cédula</th>
                                 <th>Nombre Completo</th>
                                 <th>Ubicación Actual</th>
@@ -34,38 +36,41 @@
                     </table>
                 </div>
             </form>
-        
+        </div>
 
+        <!-- SECCIÓN DE REGISTRO (CORREGIDA) -->
         <div class="form-container register-container">
-            <!-- CORRECCIÓN: Añadido id="formulario-registro" para el control JS -->
-             <!--   direccion ficticia-->
-            </div><form id="formulario-registro" action="http://IP_DE_TU_PC/claudio/programar/misOcurrencias/guardar.php" method="POST"></form>
+            <!-- CORRECCIÓN CRÍTICA: Se eliminó 'action' y 'method' del HTML. 
+                 Ahora el envío se maneja de forma limpia y moderna 100% mediante index.js -->
+            <form id="formulario-registro">
                 <h2>Registrar Ubicación</h2>
 
                 <div class="grupo-input">
-                    <label>Cedula:</label>
-                    <input type="text" name="cedula" placeholder="Ej: **.***.***" required>
+                    <label>Cédula:</label>
+                    <!-- Agregados 'id' para capturarlos fácilmente en JS -->
+                    <input type="text" id="reg-cedula" name="cedula" placeholder="Ej: 24.555.666" required>
                 </div>
                 
                 <div class="grupo-input">
                     <label>Nombres y apellidos:</label>
-                    <input type="text" name="nombre" placeholder="Escriba el nombre completo..." required>
+                    <input type="text" id="reg-nombre" name="nombre" placeholder="Escriba el nombre completo..." required>
                 </div>
 
                 <div class="grupo-input">
                     <label>Sector / Parcela / Pasillo:</label>
-                    <input type="text" name="sector" placeholder="Ej: Sector B, Pasillo 4..." required>
+                    <input type="text" id="reg-sector" name="sector" placeholder="Ej: Sector B, Pasillo 4..." required>
                 </div>
 
                 <div class="grupo-input">
                     <label>Número de Fosa / Ubicación Exacta:</label>
-                    <input type="text" name="fosa" placeholder="Ej: Fosa 112..." required>
+                    <input type="text" id="reg-fosa" name="fosa" placeholder="Ej: Fosa 112..." required>
                 </div>
 
                 <button type="submit" class="btn-guardar">Guardar Registro</button>
             </form>
         </div>
 
+        <!-- PANELES DE NAVEGACIÓN (TOGGLE) -->
         <div class="toggle-container">
             <div class="toggle">
                 <div class="toggle-panel toggle-left">
@@ -85,6 +90,7 @@
 
     </div>
 
+    <!-- Tu script de control principal -->
     <script src="index.js"></script>
 </body>
 </html>

@@ -7,8 +7,8 @@ document.getElementById('formulario-busqueda').addEventListener('submit', functi
     // Mensaje de espera con la estética del modo oscuro / Aurora UI
     tablaCuerpo.innerHTML = '<tr><td colspan="3" style="text-align: center; color: #94a3b8; padding: 20px;">Buscando en el sistema...</td></tr>';
     
-    // Consulta vía AJAX a buscar.php (Apuntando a tu servidor local)
-    fetch(`http://192.168.101.110/claudio/programar/misOcurrencias/buscar.php?consulta=${encodeURIComponent(consulta)}`)
+    // CORRECCIÓN AQUÍ: Cambiamos la ruta vieja de PHP por el puerto 3000 de tu Node.js
+    fetch(`http://192.168.101.110:3000/buscar?consulta=${encodeURIComponent(consulta)}`)
         .then(response => response.json())
         .then(datos => {
             tablaCuerpo.innerHTML = ''; // Vaciar el mensaje de espera
@@ -25,7 +25,6 @@ document.getElementById('formulario-busqueda').addEventListener('submit', functi
             
             // Recorrer los registros y pintar las filas con las columnas reales de la BD
             datos.forEach(persona => {
-                // CORRECCIÓN: Usamos persona.cedula, persona.nombre_completo y persona.ubicacion_cuerpo
                 let fila = `<tr>
                     <td style="color: #f1f5f9; font-weight: 600;">${persona.cedula}</td>
                     <td>${persona.nombre_completo}</td>
@@ -36,6 +35,6 @@ document.getElementById('formulario-busqueda').addEventListener('submit', functi
         })
         .catch(error => {
             console.error('Error en la petición:', error);
-            tablaCuerpo.innerHTML = '<tr><td colspan="3" style="text-align: center; color: #ef4444; padding: 20px;">Error al conectar con el servidor.</td></tr>';
+            tablaCuerpo.innerHTML = '<tr><td colspan="3" style="text-align: center; color: #ef4444; padding: 20px;">Error al conectar con el servidor de Node.js.</td></tr>';
         });
 });
